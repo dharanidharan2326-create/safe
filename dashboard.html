@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Safe Reach safety dashboard"
+    >
+
+    <title>Safe Reach | Dashboard</title>
+
+    <!-- Leaflet Map -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        crossorigin=""
+    >
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+
+</head>
+
+
+<body class="dashboard-body">
+
+    <!-- MOBILE OVERLAY -->
+    <div
+        class="sidebar-overlay"
+        id="sidebarOverlay"
+    ></div>
+
+
+    <!-- SIDEBAR -->
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-icon">
+                🛡️
+            </div>
+
+            <div>
+                <h2>Safe Reach</h2>
+                <span>Stay safe. Stay connected.</span>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <button
+                class="nav-item active"
+                data-section="overview"
+            >
+                <span>🏠</span>
+                <span>Overview</span>
+            </button>
+
+            <button
+                class="nav-item"
+                data-section="journey"
+            >
+                <span>🗺️</span>
+                <span>My Journey</span>
+            </button>
+
+            <button
+                class="nav-item"
+                data-section="contacts"
+            >
+                <span>👥</span>
+                <span>Emergency Contacts</span>
+            </button>
+
+            <button
+                class="nav-item"
+                data-section="safety"
+            >
+                <span>🛡️</span>
+                <span>Safety Center</span>
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="user-mini">
+
+                <div
+                    class="avatar"
+                    id="sidebarAvatar"
+                >
+                    U
+                </div>
+
+                <div class="user-mini-info">
+
+                    <strong id="sidebarUserName">
+                        User
+                    </strong>
+
+                    <span id="sidebarUserEmail">
+                        user@example.com
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="logout-sidebar"
+                id="logoutButton"
+            >
+                🚪 Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <button
+                class="mobile-menu"
+                id="mobileMenu"
+            >
+                ☰
+            </button>
+
+
+            <div class="topbar-title">
+
+                <h1 id="pageTitle">
+                    Dashboard
+                </h1>
+
+                <p id="pageSubtitle">
+                    Stay safe on every journey.
+                </p>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+                <button
+                    class="notification-button"
+                    id="notificationButton"
+                >
+                    🔔
+                    <span></span>
+                </button>
+
+                <div class="topbar-user">
+
+                    <div
+                        class="avatar"
+                        id="topbarAvatar"
+                    >
+                        U
+                    </div>
+
+                    <div>
+
+                        <strong id="topbarUserName">
+                            User
+                        </strong>
+
+                        <small>
+                            Safe Traveler
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- CONTENT -->
+        <div class="dashboard-content">
+
+
+            <!-- ============================= -->
+            <!-- OVERVIEW -->
+            <!-- ============================= -->
+
+            <section
+                class="dashboard-section active"
+                id="overviewSection"
+            >
+
+                <div class="welcome-banner">
+
+                    <div>
+
+                        <span class="welcome-label">
+                            Good day 👋
+                        </span>
+
+                        <h2>
+                            Ready for a safe journey?
+                        </h2>
+
+                        <p>
+                            Plan your route and keep your
+                            trusted contacts informed.
+                        </p>
+
+                    </div>
+
+                    <div class="welcome-shield">
+                        🛡️
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK STATS -->
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon green">
+                            📍
+                        </div>
+
+                        <div>
+                            <span>Location</span>
+                            <strong id="locationStat">
+                                Not detected
+                            </strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon blue">
+                            🗺️
+                        </div>
+
+                        <div>
+                            <span>Journey</span>
+                            <strong id="journeyStat">
+                                Not started
+                            </strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon purple">
+                            👥
+                        </div>
+
+                        <div>
+                            <span>Contacts</span>
+                            <strong id="contactStat">
+                                0 saved
+                            </strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon red">
+                            🛡️
+                        </div>
+
+                        <div>
+                            <span>Safety</span>
+                            <strong class="safe-text">
+                                Ready
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- JOURNEY PLANNER -->
+
+                <div class="dashboard-grid">
+
+                    <div class="panel journey-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Plan Your Journey
+                                </h3>
+
+                                <p>
+                                    Set your starting point and
+                                    destination.
+                                </p>
+
+                            </div>
+
+                            <span class="panel-icon">
+                                🗺️
+                            </span>
+
+                        </div>
+
+
+                        <div class="journey-form">
+
+                            <div class="location-input">
+
+                                <div class="location-marker from">
+                                    A
+                                </div>
+
+                                <div class="input-content">
+
+                                    <label for="fromLocation">
+                                        From
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="fromLocation"
+                                        placeholder="Your current location"
+                                    >
+
+                                </div>
+
+                                <button
+                                    id="currentLocationButton"
+                                    class="input-action"
+                                    title="Use my location"
+                                >
+                                    📍
+                                </button>
+
+                            </div>
+
+
+                            <div class="route-connector">
+                                <div></div>
+                            </div>
+
+
+                            <div class="location-input">
+
+                                <div class="location-marker to">
+                                    B
+                                </div>
+
+                                <div class="input-content">
+
+                                    <label for="toLocation">
+                                        To
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="toLocation"
+                                        placeholder="Enter destination"
+                                    >
+
+                                </div>
+
+                                <button
+                                    id="clearDestination"
+                                    class="input-action"
+                                    title="Clear destination"
+                                >
+                                    ×
+                                </button>
+
+                            </div>
+
+
+                            <div class="journey-actions">
+
+                                <button
+                                    class="primary-button"
+                                    id="findRouteButton"
+                                >
+                                    🗺️ Find Route
+                                </button>
+
+                                <button
+                                    class="secondary-button"
+                                    id="startJourneyButton"
+                                >
+                                    ▶ Start Journey
+                                </button>
+
+                            </div>
+
+                            <div
+                                id="routeMessage"
+                                class="form-message"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SAFETY STATUS -->
+
+                    <div class="panel safety-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Safety Status
+                                </h3>
+
+                                <p>
+                                    Your current journey status.
+                                </p>
+
+                            </div>
+
+                            <span class="panel-icon">
+                                🛡️
+                            </span>
+
+                        </div>
+
+
+                        <div class="safety-status">
+
+                            <div class="status-circle">
+                                ✓
+                            </div>
+
+                            <h4 id="safetyStatusTitle">
+                                You're Safe
+                            </h4>
+
+                            <p id="safetyStatusText">
+                                No active journey.
+                            </p>
+
+                        </div>
+
+
+                        <div class="safety-details">
+
+                            <div>
+                                <span>Location</span>
+                                <strong id="safetyLocation">
+                                    Unknown
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Journey</span>
+                                <strong id="safetyJourney">
+                                    Inactive
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Contacts</span>
+                                <strong id="safetyContacts">
+                                    0
+                                </strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MAP -->
+
+                <div class="panel map-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h3>
+                                Live Map
+                            </h3>
+
+                            <p>
+                                Your current location and journey
+                                route.
+                            </p>
+
+                        </div>
+
+                        <button
+                            class="secondary-button small"
+                            id="centerMapButton"
+                        >
+                            📍 My Location
+                        </button>
+
+                    </div>
+
+                    <div id="map"></div>
+
+                </div>
+
+
+                <!-- SOS -->
+
+                <div class="sos-panel">
+
+                    <div class="sos-content">
+
+                        <div class="sos-icon">
+                            🚨
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Need Immediate Help?
+                            </h3>
+
+                            <p>
+                                Use the SOS button only in an
+                                emergency.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="sos-button"
+                        id="sosButton"
+                    >
+                        SOS
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- ============================= -->
+            <!-- JOURNEY SECTION -->
+            <!-- ============================= -->
+
+            <section
+                class="dashboard-section"
+                id="journeySection"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>
+                            My Journey
+                        </h2>
+
+                        <p>
+                            Manage your current journey.
+                        </p>
+
+                    </div>
+
+                    <span class="large-section-icon">
+                        🗺️
+                    </span>
+
+                </div>
+
+
+                <div
+                    class="journey-active-card"
+                    id="activeJourneyCard"
+                >
+
+                    <div class="empty-state">
+
+                        <div>
+                            🧭
+                        </div>
+
+                        <h3>
+                            No Active Journey
+                        </h3>
+
+                        <p>
+                            Start a journey from the Overview
+                            section.
+                        </p>
+
+                        <button
+                            class="primary-button"
+                            data-go-section="overview"
+                        >
+                            Plan Journey
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h3>
+                                Journey Safety Tips
+                            </h3>
+
+                            <p>
+                                Follow these tips while travelling.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="tips-grid">
+
+                        <div class="tip">
+                            <span>📱</span>
+                            <strong>Keep your phone charged</strong>
+                            <p>
+                                Make sure you have enough battery
+                                before travelling.
+                            </p>
+                        </div>
+
+                        <div class="tip">
+                            <span>👥</span>
+                            <strong>Tell someone</strong>
+                            <p>
+                                Keep trusted people informed about
+                                your destination.
+                            </p>
+                        </div>
+
+                        <div class="tip">
+                            <span>🌙</span>
+                            <strong>Stay alert</strong>
+                            <p>
+                                Pay attention to your surroundings.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ============================= -->
+            <!-- CONTACTS SECTION -->
+            <!-- ============================= -->
+
+            <section
+                class="dashboard-section"
+                id="contactsSection"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>
+                            Emergency Contacts
+                        </h2>
+
+                        <p>
+                            People you can contact when you
+                            need assistance.
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="primary-button add-contact-button"
+                        id="addContactButton"
+                    >
+                        + Add Contact
+                    </button>
+
+                </div>
+
+
+                <div
+                    class="contacts-grid"
+                    id="contactsGrid"
+                >
+                    <!-- Generated by JavaScript -->
+                </div>
+
+
+                <div class="emergency-info">
+
+                    <span>💡</span>
+
+                    <div>
+
+                        <strong>
+                            Important
+                        </strong>
+
+                        <p>
+                            Safe Reach's emergency contact feature
+                            is currently a frontend prototype.
+                            Real SMS/calling functionality requires
+                            a backend or approved communication
+                            service.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ============================= -->
+            <!-- SAFETY CENTER -->
+            <!-- ============================= -->
+
+            <section
+                class="dashboard-section"
+                id="safetySection"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>
+                            Safety Center
+                        </h2>
+
+                        <p>
+                            Important safety tools and information.
+                        </p>
+
+                    </div>
+
+                    <span class="large-section-icon">
+                        🛡️
+                    </span>
+
+                </div>
+
+
+                <div class="safety-grid">
+
+                    <div class="safety-tool">
+
+                        <div class="tool-icon red">
+                            🚨
+                        </div>
+
+                        <h3>
+                            Emergency SOS
+                        </h3>
+
+                        <p>
+                            Trigger the emergency interface
+                            when you need immediate help.
+                        </p>
+
+                        <button
+                            class="safety-sos-button"
+                            id="safetySosButton"
+                        >
+                            Open SOS
+                        </button>
+
+                    </div>
+
+
+                    <div class="safety-tool">
+
+                        <div class="tool-icon blue">
+                            📍
+                        </div>
+
+                        <h3>
+                            Location Sharing
+                        </h3>
+
+                        <p>
+                            Your browser can provide your current
+                            location after permission is granted.
+                        </p>
+
+                        <button
+                            class="secondary-button"
+                            id="safetyLocationButton"
+                        >
+                            Get Location
+                        </button>
+
+                    </div>
+
+
+                    <div class="safety-tool">
+
+                        <div class="tool-icon green">
+                            👥
+                        </div>
+
+                        <h3>
+                            Trusted Contacts
+                        </h3>
+
+                        <p>
+                            Keep trusted people available for
+                            your journey.
+                        </p>
+
+                        <button
+                            class="secondary-button"
+                            data-go-section="contacts"
+                        >
+                            Manage Contacts
+                        </button>
+
+                    </div>
+
+
+                    <div class="safety-tool">
+
+                        <div class="tool-icon purple">
+                            📋
+                        </div>
+
+                        <h3>
+                            Safety Checklist
+                        </h3>
+
+                        <ul class="safety-checklist">
+
+                            <li>
+                                <span>✓</span>
+                                Phone charged
+                            </li>
+
+                            <li>
+                                <span>✓</span>
+                                Trusted contact saved
+                            </li>
+
+                            <li>
+                                <span>✓</span>
+                                Destination known
+                            </li>
+
+                            <li>
+                                <span>✓</span>
+                                Emergency plan ready
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- ADD CONTACT MODAL -->
+
+    <div
+        class="modal-overlay hidden"
+        id="contactModal"
+    >
+
+        <div class="modal">
+
+            <button
+                class="modal-close"
+                id="closeContactModal"
+            >
+                ×
+            </button>
+
+            <div class="modal-icon">
+                👥
+            </div>
+
+            <h3>
+                Add Emergency Contact
+            </h3>
+
+            <p>
+                Add someone you trust.
+            </p>
+
+
+            <form id="contactForm">
+
+                <div class="form-group">
+
+                    <label for="contactName">
+                        Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="contactName"
+                        placeholder="Contact name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="contactPhone">
+                        Phone
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="contactPhone"
+                        placeholder="Phone number"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="contactRelation">
+                        Relationship
+                    </label>
+
+                    <select id="contactRelation">
+
+                        <option value="Family">
+                            Family
+                        </option>
+
+                        <option value="Friend">
+                            Friend
+                        </option>
+
+                        <option value="Partner">
+                            Partner
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                >
+                    Save Contact
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- SOS MODAL -->
+
+    <div
+        class="modal-overlay hidden"
+        id="sosModal"
+    >
+
+        <div class="modal sos-modal">
+
+            <button
+                class="modal-close"
+                id="closeSosModal"
+            >
+                ×
+            </button>
+
+            <div class="big-sos-icon">
+                🚨
+            </div>
+
+            <h3>
+                Emergency SOS
+            </h3>
+
+            <p>
+                This frontend demo cannot automatically contact
+                emergency services.
+            </p>
+
+            <div class="sos-actions">
+
+                <a
+                    href="tel:9894142175"
+                    class="call-emergency"
+                >
+                    📞 Call Emergency
+                </a>
+
+                <button
+                    class="secondary-button"
+                    id="shareEmergencyLocation"
+                >
+                    📍 Get My Location
+                </button>
+
+            </div>
+
+            <div
+                id="sosLocation"
+                class="sos-location"
+            ></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- NOTIFICATION -->
+
+    <div
+        class="toast"
+        id="toast"
+    >
+        <span id="toastIcon">✓</span>
+        <span id="toastMessage">Done</span>
+    </div>
+
+
+    <!-- Leaflet -->
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        crossorigin=""
+    ></script>
+
+    <script src="dashboard.js"></script>
+
+</body>
+
+</html>

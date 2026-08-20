@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Safe Reach - Personal journey safety application"
+    >
+
+    <title>Safe Reach | Login</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="auth-page">
+
+        <!-- LEFT SIDE -->
+        <section class="auth-info">
+
+            <div class="brand">
+                <div class="brand-icon">
+                    🛡️
+                </div>
+
+                <div>
+                    <h1>Safe Reach</h1>
+                    <p>Journey safely. Reach confidently.</p>
+                </div>
+            </div>
+
+            <div class="hero-content">
+
+                <span class="hero-badge">
+                    🛡️ Personal Safety
+                </span>
+
+                <h2>
+                    Your journey,
+                    <span>your safety.</span>
+                </h2>
+
+                <p>
+                    Plan your destination, share your journey,
+                    track your location and stay connected while
+                    travelling.
+                </p>
+
+                <div class="feature-list">
+
+                    <div class="feature-item">
+                        <div class="feature-icon">📍</div>
+                        <div>
+                            <strong>Live Location</strong>
+                            <p>Track your current location.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">🗺️</div>
+                        <div>
+                            <strong>Route Planning</strong>
+                            <p>Plan your journey from A to B.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">🚨</div>
+                        <div>
+                            <strong>Emergency Support</strong>
+                            <p>Keep important contacts ready.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="auth-footer">
+                © 2026 Safe Reach
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT SIDE -->
+        <section class="auth-form-area">
+
+            <div class="auth-card">
+
+                <!-- LOGIN -->
+                <div id="loginSection">
+
+                    <div class="mobile-brand">
+                        🛡️ Safe Reach
+                    </div>
+
+                    <h2>Welcome Back</h2>
+
+                    <p class="form-subtitle">
+                        Login to continue your safe journey.
+                    </p>
+
+                    <form id="loginForm">
+
+                        <div class="form-group">
+
+                            <label for="loginEmail">
+                                Email or Phone
+                            </label>
+
+                            <input
+                                type="text"
+                                id="loginEmail"
+                                placeholder="Enter email or phone"
+                                autocomplete="username"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="loginPassword">
+                                Password
+                            </label>
+
+                            <div class="password-wrapper">
+
+                                <input
+                                    type="password"
+                                    id="loginPassword"
+                                    placeholder="Enter password"
+                                    autocomplete="current-password"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    id="loginPasswordToggle"
+                                >
+                                    👁️
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-options">
+
+                            <label class="remember">
+
+                                <input
+                                    type="checkbox"
+                                    id="rememberMe"
+                                >
+
+                                <span>Remember me</span>
+
+                            </label>
+
+                            <button
+                                type="button"
+                                class="link-button"
+                                id="forgotPassword"
+                            >
+                                Forgot password?
+                            </button>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="primary-button"
+                        >
+                            Login
+                        </button>
+
+                        <div
+                            id="loginMessage"
+                            class="form-message"
+                        ></div>
+
+                    </form>
+
+
+                    <div class="divider">
+                        <span>OR</span>
+                    </div>
+
+
+                    <p class="switch-text">
+
+                        Don't have an account?
+
+                        <button
+                            type="button"
+                            class="link-button"
+                            id="showSignup"
+                        >
+                            Create account
+                        </button>
+
+                    </p>
+
+                </div>
+
+
+                <!-- SIGNUP -->
+                <div
+                    id="signupSection"
+                    class="hidden"
+                >
+
+                    <div class="mobile-brand">
+                        🛡️ Safe Reach
+                    </div>
+
+                    <h2>Create Account</h2>
+
+                    <p class="form-subtitle">
+                        Create your Safe Reach account.
+                    </p>
+
+                    <form id="signupForm">
+
+                        <div class="form-group">
+
+                            <label for="signupName">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="signupName"
+                                placeholder="Enter your name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="signupEmail">
+                                Email
+                            </label>
+
+                            <input
+                                type="email"
+                                id="signupEmail"
+                                placeholder="Enter your email"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="signupPhone">
+                                Phone Number
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="signupPhone"
+                                placeholder="Enter phone number"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="signupPassword">
+                                Password
+                            </label>
+
+                            <div class="password-wrapper">
+
+                                <input
+                                    type="password"
+                                    id="signupPassword"
+                                    placeholder="Create password"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    id="signupPasswordToggle"
+                                >
+                                    👁️
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="signupConfirmPassword">
+                                Confirm Password
+                            </label>
+
+                            <input
+                                type="password"
+                                id="signupConfirmPassword"
+                                placeholder="Confirm password"
+                                required
+                            >
+
+                        </div>
+
+
+                        <label class="terms">
+
+                            <input
+                                type="checkbox"
+                                id="termsCheckbox"
+                                required
+                            >
+
+                            <span>
+                                I agree to the Safe Reach terms and
+                                privacy policy.
+                            </span>
+
+                        </label>
+
+
+                        <button
+                            type="submit"
+                            class="primary-button"
+                        >
+                            Create Account
+                        </button>
+
+                        <div
+                            id="signupMessage"
+                            class="form-message"
+                        ></div>
+
+                    </form>
+
+
+                    <p class="switch-text">
+
+                        Already have an account?
+
+                        <button
+                            type="button"
+                            class="link-button"
+                            id="showLogin"
+                        >
+                            Login
+                        </button>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FORGOT PASSWORD MODAL -->
+    <div
+        id="forgotModal"
+        class="modal-overlay hidden"
+    >
+
+        <div class="modal">
+
+            <button
+                class="modal-close"
+                id="closeForgotModal"
+            >
+                ×
+            </button>
+
+            <div class="modal-icon">
+                🔐
+            </div>
+
+            <h3>Reset Password</h3>
+
+            <p>
+                Enter your email address and we'll show you
+                the next step in this demo.
+            </p>
+
+            <input
+                type="email"
+                id="resetEmail"
+                placeholder="Enter your email"
+            >
+
+            <button
+                class="primary-button"
+                id="resetPasswordButton"
+            >
+                Continue
+            </button>
+
+            <p
+                id="resetMessage"
+                class="form-message"
+            ></p>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
